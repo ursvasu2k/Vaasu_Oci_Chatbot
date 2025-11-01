@@ -1,0 +1,137 @@
+﻿<Window x:Class="Vaasu_Oci_Chatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vaasu AI Chat Buddy"
+        Height="650" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#0E0E10"
+        FontFamily="Segoe UI Semibold"
+        FontSize="18">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Chat area -->
+        <Border Grid.Row="0"
+                CornerRadius="14"
+                BorderThickness="1"
+                BorderBrush="#2E2E2E"
+                Background="#111"
+                Padding="16"
+                Effect="{DynamicResource DropShadowEffect}">
+            <ScrollViewer x:Name="ChatScrollViewer" VerticalScrollBarVisibility="Auto" Margin="4">
+                <StackPanel x:Name="ChatPanel" Margin="6,0,6,10"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Input area -->
+        <Border Grid.Row="1"
+                CornerRadius="14"
+                Margin="0,14,0,0"
+                BorderBrush="#2E2E2E"
+                BorderThickness="1"
+                Background="#151515"
+                Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Input Box -->
+                <TextBox x:Name="InputBox"
+                         Grid.Column="0"
+                         Height="80"
+                         AcceptsReturn="True"
+                         VerticalContentAlignment="Center"
+                         Foreground="#F5F5F5"
+                         Background="#232323"
+                         FontSize="17"
+                         FontFamily="Segoe UI"
+                         BorderBrush="#3A3A3A"
+                         BorderThickness="1"
+                         CaretBrush="#00BFFF"
+                         TextWrapping="Wrap"
+                         Padding="14"
+                         Margin="0,0,10,0"
+                         KeyDown="InputBox_KeyDown"
+                         Text="Type here (e.g., 'Status of JIRA FPPRT-12345' or 'PDF: C:\report.pdf')..."/>
+
+                <!-- Send Button -->
+                <Button x:Name="SendButton"
+                        Grid.Column="1"
+                        Content="Send"
+                        Width="110" Height="80"
+                        Background="#00BFFF"
+                        Foreground="White"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Cursor="Hand"
+                        BorderThickness="0"
+                        Click="SendButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" 
+                                                CornerRadius="12" 
+                                                Padding="6">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#1EC8FF"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#0084CC"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+
+    <!-- Drop shadow resource -->
+    <Window.Resources>
+        <!-- Drop shadow -->
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="15" ShadowDepth="4" Color="#222"/>
+
+        <!-- User message style (elegant gold tone) -->
+        <Style x:Key="UserMessageStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#D4AF37"/>
+            <!-- muted gold -->
+            <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="10,8,60,8"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="Cursor" Value="Arrow"/>
+        </Style>
+
+       <!-- AI message style (glassy white tone) -->
+        <Style x:Key="AiMessageStyle" TargetType="TextBox">
+            <Setter Property="Foreground" Value="#E0F7FA"/>
+            <!-- glassy white -->
+            <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="60,8,10,8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="IsReadOnlyCaretVisible" Value="False"/>
+            <Setter Property="Cursor" Value="Arrow"/>
+        </Style>
+
+    </Window.Resources>
+
+</Window>

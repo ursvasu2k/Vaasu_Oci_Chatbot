@@ -1,0 +1,54 @@
+# Build artifacts
+bin/
+obj/
+TestResults/
+*.exe
+*.dll
+*.pdb
+*.cache
+*.log
+
+# Rider / IntelliJ IDEA
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+artifacts/
+
+# Dotnet
+*.gpState
+*.deps.json
+
+# Publish profiles
+Properties/PublishProfiles/
+*.pubxml
+*.pubxml.user
+
+# Local settings / secrets
+appsettings.*.local.json
+secrets.json
+
+# Database files (if any local dev DBs)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and dumps
+*.log
+*.dmp
+
+# OS files
+Thumbs.db
+.DS_Store
